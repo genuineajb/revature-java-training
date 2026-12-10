@@ -1,22 +1,26 @@
 function addition(a, b) {
-    console.log(a + b);
+    console.log("Addition called");
+    return a + b;
 }
 
 function subtraction(a, b) {
-    console.log(a - b);
+    console.log("Subtraction called");
+    return a - b;
 }
 
 function multiplication(a, b) {
-    console.log(a * b);
+    console.log("Multiplication called");
+    return a * b;
 }
 
 function division(a, b) {
-    console.log(a / b);
+    console.log("Division called");
+    return a / b;
 }
 
 function calculator(a, b, callback) {
-    console.log("Starting calculator operation");
-    callback(a, b);
+    let result = callback(a, b);
+    console.log(result);
 }
 
 calculator(27, 3, addition);
