@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>TODO App</title>
+
+        <style>
+            body {
+                background-color: #e0f2e5;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                font-family: Arial;
+                font-size: large;
+                padding: 50px;
+            }
+
+            div {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-bottom: 30px;
+            }
+
+            #taskDisplay {
+                flex-direction: column;
+                padding: 40px;
+                margin-top: 20px;
+            }
+
+            #taskInput {
+                width: 250px;
+                height: 30px;
+            }
+
+            button {
+                padding: 10px 20px;
+            }
+
+            .input-row {
+                gap: 10px;
+            }
+
+            .completed {
+                text-decoration: line-through;
+                color: red;
+            }
+
+        </style>
+
+    </head>
+
+
+    <body>
+        <h1>TODO</h1>
+
+        <div class="input-row">
+            <label>Task:</label>
+            <input type="text" id="taskInput" placeholder="Enter a task (max 25 characters)">
+            <br><br>
+        </div>
+
+        <div>
+            <button type="button" id="addBtn">Add Task</button>
+        </div>
+
+        <p id="message"></p>
+
+        <div id="taskDisplay"></div>
+
+
+        <script>
+
+            let tasks = [];
+
+            let taskInputEl = document.getElementById("taskInput");
+            let addBtnEl = document.getElementById("addBtn");
+            let taskDisplayEl = document.getElementById("taskDisplay");
+            let msgEl = document.getElementById("message");
+
+            function addTask() {
+                let text = taskInputEl.value;
+
+                if (text == "") {
+                    msgEl.textContent = "Task cannot be empty";
+                    return;
+                }
+
+                if (text.length > 25) {
+                    msgEl.textContent = "Task length must be maximum 25 characters";
+                    return;
+                }
+
+                tasks.push({ text: text, completed: false });
+
+                taskInputEl.value = "";
+
+                msgEl.innerHTML = `Task added: ${text}`;
+                displayTasks();
+            }
+
+            function deleteTask(index) {
+                tasks.splice(index, 1);
+                displayTasks();
+            }
+
+            function displayTasks() {
+                taskDisplayEl.innerHTML = "";
+
+                for (let i = 0; i < tasks.length; i++) {
+                    let row = document.createElement("div");
+
+                    let task = document.createElement("span");
+                    task.innerHTML = tasks[i].text;
+                    task.style.cursor = "pointer";
+                    task.style.marginRight = "15px";
+
+                    if (tasks[i].completed) {
+                        task.className = "completed";
+                    }
+
+                    task.addEventListener("click", (event) => {
+                        toggleTask(i);
+                    });
+
+                    let delBtn = document.createElement("button");
+                    delBtn.type = "button";
+                    delBtn.innerHTML = "Delete";
+
+                    delBtn.addEventListener("click", (event) => {
+                        deleteTask(i);
+                    });
+
+                    row.appendChild(task);
+                    row.appendChild(delBtn);
+                    taskDisplayEl.appendChild(row);
+                    msgEl.innerHTML = "";
+                }
+            }
+
+            function toggleTask(index) {
+                tasks[index].completed = !tasks[index].completed;
+                displayTasks();
+            }
+
+
+            // Event Listeners
+            addBtnEl.addEventListener("click", (event) => {
+                event.preventDefault();
+                addTask();
+            });
+
+            taskInputEl.addEventListener("input", (event) => {
+                event.preventDefault();
+                msgEl.innerHTML = `Entering task (${taskInputEl.value.length}/25): ${taskInputEl.value}`;
+            });
+
+        </script>
+
+    </body>
+
+</html>
