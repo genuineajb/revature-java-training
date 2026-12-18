@@ -7,3 +7,4 @@
 7 "Java Arraylist" 2026-12-15 Java HackerRank<br>
 8 "Java Map" 2026-12-16 Java HackerRank<br>
 9 "Java 1D Array (Part 2)" 2026-12-17 Java HackerRank<br>
+10 "Java Stack" 2026-12-18 Java HackerRank<br>
